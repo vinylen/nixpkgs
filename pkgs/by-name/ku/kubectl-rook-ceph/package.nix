@@ -18,6 +18,9 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-rWWZRXMrEhMaxorogQqcz2g7KcULMlgQbs+lXDSGY10=";
 
+  # The log completion test starts a local HTTP server.
+  __darwinAllowLocalNetworking = true;
+
   postInstall = ''
     mv $out/bin/cmd $out/bin/kubectl-rook-ceph
   '';
